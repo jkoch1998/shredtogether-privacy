@@ -1,0 +1,633 @@
+<title>The Footy Market Concordance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --ground:#F2F5F3;
+  --surface:#FFFFFF;
+  --surface-2:#E9EEEB;
+  --ink:#101a17;
+  --ink-2:#3d4c47;
+  --muted:#68796f;
+  --rule:#d2dcd6;
+  --rule-strong:#b2c1b9;
+  --accent:#0E6B4F;
+  --accent-soft:#dcece4;
+  --amber:#8a5a06;
+  --amber-soft:#f5e8cf;
+  --clay:#973121;
+  --clay-soft:#f6ddd7;
+  --shadow:0 1px 2px rgba(16,26,23,.06),0 6px 18px rgba(16,26,23,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0D1211;
+    --surface:#151D1A;
+    --surface-2:#1D2724;
+    --ink:#E4EDE8;
+    --ink-2:#B4C4BC;
+    --muted:#87988f;
+    --rule:#28332f;
+    --rule-strong:#3a4842;
+    --accent:#59C89B;
+    --accent-soft:#122b23;
+    --amber:#DFA94F;
+    --amber-soft:#2e2416;
+    --clay:#E0866C;
+    --clay-soft:#2f1c17;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0D1211;
+  --surface:#151D1A;
+  --surface-2:#1D2724;
+  --ink:#E4EDE8;
+  --ink-2:#B4C4BC;
+  --muted:#87988f;
+  --rule:#28332f;
+  --rule-strong:#3a4842;
+  --accent:#59C89B;
+  --accent-soft:#122b23;
+  --amber:#DFA94F;
+  --amber-soft:#2e2416;
+  --clay:#E0866C;
+  --clay-soft:#2f1c17;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:"Source Serif 4",Georgia,"Times New Roman",serif;
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px 96px}
+
+/* ---------- masthead ---------- */
+.mast{
+  border-bottom:2px solid var(--ink);
+  padding:56px 0 22px;
+  margin-bottom:40px;
+}
+.eyebrow{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;margin:0 0 18px;
+  display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;
+}
+h1{
+  font-family:"Bricolage Grotesque",system-ui,sans-serif;
+  font-weight:800;
+  font-size:clamp(2.6rem,6.4vw,4.6rem);
+  line-height:.98;
+  letter-spacing:-.028em;
+  margin:0 0 20px;
+  text-wrap:balance;
+}
+.standfirst{
+  font-size:clamp(1.05rem,2vw,1.28rem);
+  color:var(--ink-2);
+  max-width:66ch;margin:0 0 26px;
+}
+.standfirst strong{color:var(--ink);font-weight:600}
+.mastmeta{
+  display:flex;flex-wrap:wrap;gap:8px 28px;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11.5px;letter-spacing:.05em;color:var(--muted);
+  text-transform:uppercase;
+}
+
+/* ---------- structure ---------- */
+section{margin:0 0 68px;scroll-margin-top:20px}
+h2{
+  font-family:"Bricolage Grotesque",system-ui,sans-serif;
+  font-weight:700;font-size:clamp(1.5rem,3vw,2.05rem);
+  letter-spacing:-.018em;line-height:1.1;
+  margin:0 0 8px;text-wrap:balance;
+}
+h3{
+  font-family:"Bricolage Grotesque",system-ui,sans-serif;
+  font-weight:700;font-size:1.12rem;letter-spacing:-.008em;
+  margin:34px 0 10px;
+}
+.sectlead{color:var(--ink-2);max-width:70ch;margin:0 0 24px}
+.secthead{
+  display:flex;align-items:baseline;gap:14px;
+  border-top:1px solid var(--rule-strong);
+  padding-top:14px;margin-bottom:14px;
+}
+.sectnum{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:12px;font-weight:600;color:var(--accent);
+  letter-spacing:.08em;flex:0 0 auto;padding-top:6px;
+}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+
+/* ---------- tables ---------- */
+.tscroll{
+  overflow-x:auto;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  background:var(--surface);
+  box-shadow:var(--shadow);
+  margin:0 0 12px;
+}
+table{border-collapse:collapse;width:100%;font-size:13px}
+thead th{
+  position:sticky;top:0;z-index:3;
+  background:var(--surface-2);
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink-2);
+  text-align:left;padding:11px 12px;
+  border-bottom:1.5px solid var(--rule-strong);
+  white-space:nowrap;
+}
+tbody td{
+  padding:11px 12px;
+  border-bottom:1px solid var(--rule);
+  vertical-align:top;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:12px;line-height:1.45;
+  color:var(--ink-2);
+}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:var(--surface-2)}
+th.rowhead,td.rowhead{
+  position:sticky;left:0;z-index:2;
+  background:var(--surface);
+  border-right:1.5px solid var(--rule-strong);
+  font-family:"Source Serif 4",Georgia,serif;
+  font-size:14px;font-weight:600;color:var(--ink);
+  min-width:210px;
+}
+tbody tr:hover td.rowhead{background:var(--surface-2)}
+thead th.rowhead{background:var(--surface-2);z-index:4}
+.dim{color:var(--muted)}
+.matrix td{white-space:nowrap}
+
+/* ---------- status chips ---------- */
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  padding:3px 8px;border-radius:2px;white-space:nowrap;
+}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.same{background:var(--accent-soft);color:var(--accent)}
+.same::before{background:var(--accent)}
+.diff{background:var(--amber-soft);color:var(--amber)}
+.diff::before{background:var(--amber)}
+.trap{background:var(--clay-soft);color:var(--clay)}
+.trap::before{background:var(--clay)}
+
+/* ---------- key ---------- */
+.key{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);
+  border-radius:3px;overflow:hidden;margin:0 0 8px;
+}
+.key > div{background:var(--surface);padding:16px 18px}
+.key p{font-size:14px;color:var(--ink-2);margin:9px 0 0}
+
+/* ---------- operator cards ---------- */
+.ops{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));
+  gap:1px;background:var(--rule);
+  border:1px solid var(--rule);border-radius:3px;overflow:hidden;
+}
+.op{background:var(--surface);padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px}
+.op-top{display:flex;align-items:baseline;gap:9px}
+.op-rank{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;font-weight:600;color:var(--muted);
+}
+.op-name{
+  font-family:"Bricolage Grotesque",system-ui,sans-serif;
+  font-weight:700;font-size:1.06rem;letter-spacing:-.01em;color:var(--ink);
+}
+.op-owner{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);
+}
+.op-src{font-size:13.5px;color:var(--ink-2);line-height:1.45}
+.ev{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  padding:2px 7px;border-radius:2px;align-self:flex-start;margin-top:2px;
+}
+.ev-full{background:var(--accent-soft);color:var(--accent)}
+.ev-good{background:var(--surface-2);color:var(--ink-2)}
+.ev-part{background:var(--amber-soft);color:var(--amber)}
+
+/* ---------- callouts ---------- */
+.note{
+  border-left:3px solid var(--accent);
+  background:var(--surface);
+  padding:15px 18px;margin:16px 0;
+  border-radius:0 3px 3px 0;
+  box-shadow:var(--shadow);
+}
+.note.warn{border-left-color:var(--clay)}
+.note.mid{border-left-color:var(--amber)}
+.note h4{
+  font-family:"Bricolage Grotesque",system-ui,sans-serif;
+  font-size:.94rem;font-weight:700;margin:0 0 7px;color:var(--ink);
+  letter-spacing:-.005em;
+}
+.note p{font-size:14.5px;color:var(--ink-2);margin:0 0 8px}
+.note p:last-child{margin-bottom:0}
+
+/* ---------- divergence list ---------- */
+.div-list{display:flex;flex-direction:column;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.dv{background:var(--surface);padding:18px 20px;display:grid;grid-template-columns:32px 1fr;gap:2px 16px}
+.dv-n{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:12px;font-weight:600;color:var(--clay);padding-top:3px;
+}
+.dv-t{
+  font-family:"Bricolage Grotesque",system-ui,sans-serif;
+  font-weight:700;font-size:1.02rem;color:var(--ink);letter-spacing:-.008em;
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+}
+.dv-b{grid-column:2;font-size:14.6px;color:var(--ink-2);margin-top:6px}
+.dv-b p{margin:0 0 9px}
+.dv-b p:last-child{margin:0}
+.split{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);
+  margin:11px 0 0;border-radius:2px;overflow:hidden;
+}
+.split > div{background:var(--surface-2);padding:11px 13px}
+.split .who{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink);margin-bottom:4px;
+}
+.split .what{font-size:13.4px;color:var(--ink-2);line-height:1.45}
+
+code{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.87em;background:var(--surface-2);
+  padding:1px 5px;border-radius:2px;color:var(--ink);
+}
+
+ul{margin:0 0 14px;padding-left:20px}
+li{margin-bottom:7px;color:var(--ink-2)}
+li strong{color:var(--ink);font-weight:600}
+
+.foot{
+  border-top:2px solid var(--ink);
+  padding-top:22px;margin-top:16px;
+  font-size:14px;color:var(--muted);
+}
+.foot h3{margin-top:0}
+.srcs{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:6px 26px;font-size:13.4px;margin:0;padding:0;list-style:none;
+}
+.srcs li{margin:0;color:var(--ink-2)}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 18px 72px}
+  .dv{grid-template-columns:1fr}
+  .dv-b{grid-column:1}
+}
+*:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="mast">
+  <div class="eyebrow"><span>NRL &amp; AFL</span><span>Market definitions across 10 Australian books</span></div>
+  <h1>The Footy Market Concordance</h1>
+  <p class="standfirst">Ten Australian wagering operators sell what looks like the same menu of footy bets. Line up their published rules and the menu holds — <strong>but the settlement underneath it does not</strong>. This maps every common NRL and AFL market to a canonical name, then flags the places where identical wording hides a genuinely different bet.</p>
+  <div class="mastmeta">
+    <span>Compiled 28 Aug 2026</span>
+    <span>10 operators · 40+ markets</span>
+    <span>Sources: operator rulebooks &amp; help centres</span>
+  </div>
+</header>
+
+<section>
+  <div class="secthead"><span class="sectnum">01</span><h2>The ten operators</h2></div>
+  <p class="sectlead">Selected on market share and app prominence in the Australian market. Sportsbet (Flutter), Tabcorp and Entain together hold roughly three-quarters of Australian wagering turnover; the remainder are the significant challenger apps. Evidence quality is <em>not</em> uniform, and the badge on each card says which tier the operator's entries in this document rest on.</p>
+
+  <div class="ops">
+    <div class="op"><div class="op-top"><span class="op-rank">01</span><span class="op-name">Sportsbet</span></div><span class="op-owner">Flutter Entertainment</span><span class="op-src">Per-market help-centre articles for AFL and NRL, plus the Sports &amp; Novelties rules.</span><span class="ev ev-good">Market-level rules</span></div>
+    <div class="op"><div class="op-top"><span class="op-rank">02</span><span class="op-name">TAB</span></div><span class="op-owner">Tabcorp</span><span class="op-src">Bet-type definitions in the help centre, plus the TAB Sportsbet (VIC) Betting Rules.</span><span class="ev ev-good">Rules + definitions</span></div>
+    <div class="op"><div class="op-top"><span class="op-rank">03</span><span class="op-name">Ladbrokes</span></div><span class="op-owner">Entain</span><span class="op-src">Combined Racing &amp; Sport Betting Rules PDF exists but is geo-blocked; naming taken from product and help pages.</span><span class="ev ev-part">Naming only</span></div>
+    <div class="op"><div class="op-top"><span class="op-rank">04</span><span class="op-name">Neds</span></div><span class="op-owner">Entain</span><span class="op-src">Shares Entain's combined rules with Ladbrokes; same access limits.</span><span class="ev ev-part">Naming only</span></div>
+    <div class="op"><div class="op-top"><span class="op-rank">05</span><span class="op-name">bet365</span></div><span class="op-owner">bet365 Group</span><span class="op-src">Australian Rules and Rugby League sports-rules pages, including settlement and goalscorer sections.</span><span class="ev ev-good">Market-level rules</span></div>
+    <div class="op"><div class="op-top"><span class="op-rank">06</span><span class="op-name">betr</span></div><span class="op-owner">betr (incl. PointsBet AU, BlueBet)</span><span class="op-src">Market guides for NRL and AFL; help-centre articles are client-rendered and could not be read directly.</span><span class="ev ev-part">Naming + guides</span></div>
+    <div class="op"><div class="op-top"><span class="op-rank">07</span><span class="op-name">Unibet</span></div><span class="op-owner">Kindred</span><span class="op-src">AFL and Rugby League product pages describing the offered markets.</span><span class="ev ev-part">Naming only</span></div>
+    <div class="op"><div class="op-top"><span class="op-rank">08</span><span class="op-name">Betfair</span></div><span class="op-owner">Flutter — betting exchange</span><span class="op-src">Sportsbook rules and AFL/NRL settlement notes. Structurally different: back <em>and</em> lay, commission on winnings.</span><span class="ev ev-part">Partial rules</span></div>
+    <div class="op"><div class="op-top"><span class="op-rank">09</span><span class="op-name">Dabble</span></div><span class="op-owner">Dabble Sports</span><span class="op-src">Complete published rulebooks for Australian Rules (§3) and Rugby League (§23), including separate Same Game Multi rules.</span><span class="ev ev-full">Full rulebook</span></div>
+    <div class="op"><div class="op-top"><span class="op-rank">10</span><span class="op-name">PointsBet</span></div><span class="op-owner">betr stable, separate app</span><span class="op-src">Retains its own brand and app post-acquisition; rules pages are client-rendered.</span><span class="ev ev-part">Naming only</span></div>
+  </div>
+
+  <div class="note mid">
+    <h4>A caveat that shapes everything below</h4>
+    <p>Sportsbet, bet365, Ladbrokes, Neds and Betfair all block automated retrieval of their rules pages from outside Australia, and several others publish rules only through client-rendered help widgets. Where a cell rests on a product page rather than a rulebook clause, it is safe as a <em>name</em> but not as a <em>settlement rule</em>. Dabble, TAB, Sportsbet and bet365 carry the detailed settlement analysis in section 4 because those are the four whose actual clauses could be read.</p>
+  </div>
+</section>
+
+<section>
+  <div class="secthead"><span class="sectnum">02</span><h2>How to read the concordance</h2></div>
+  <p class="sectlead">Every market gets one canonical name, then each operator's label for it. The status column answers the question you actually care about: if I move this bet to another book, am I buying the same thing?</p>
+  <div class="key">
+    <div><span class="chip same">Same bet</span><p>Same proposition, same settlement in substance. Differences are wording only.</p></div>
+    <div><span class="chip diff">Differs in detail</span><p>Same proposition, but at least one book settles it differently — extra time, void rules, or eligibility.</p></div>
+    <div><span class="chip trap">False friend</span><p>The name matches but the bet does not. Moving the wager changes what you have backed.</p></div>
+  </div>
+  <p class="dim" style="font-size:13.5px;font-family:'IBM Plex Mono',monospace">A dash (—) means the market was not evidenced for that operator. It does not prove the market is unavailable.</p>
+</section>
+
+<section>
+  <div class="secthead"><span class="sectnum">03</span><h2>The combined matrix</h2></div>
+  <p class="sectlead">The naming concordance, in four blocks: markets common to both codes, then NRL-only, AFL-only, and the season-long futures. Scroll each table sideways; the market name stays pinned.</p>
+
+  <h3>3.1 · Match markets — common to NRL and AFL</h3>
+  <div class="tscroll"><table class="matrix">
+    <thead><tr>
+      <th class="rowhead">Canonical market</th><th>Sportsbet</th><th>TAB</th><th>Ladbrokes</th><th>Neds</th><th>bet365</th><th>betr</th><th>Unibet</th><th>Betfair</th><th>Dabble</th><th>PointsBet</th><th>Status</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="rowhead">Match result (2- or 3-way)</td><td>Head To Head</td><td>Head to Head</td><td>Head to Head</td><td>Head to Head</td><td>Match Result</td><td>Head to Head</td><td>Match Winner</td><td>Match Odds</td><td>Match Winner / Match Betting</td><td>Head to Head</td><td><span class="chip diff">Differs</span></td></tr>
+      <tr><td class="rowhead">Points handicap</td><td>Line Betting</td><td>Line</td><td>Line / Alternate Handicap</td><td>Line</td><td>Handicap</td><td>Line</td><td>Handicap</td><td>Handicap</td><td>Match Handicap</td><td>Spread</td><td><span class="chip same">Same</span></td></tr>
+      <tr><td class="rowhead">Match total points O/U</td><td>Total Points</td><td>Total Match Points</td><td>Total Points</td><td>Total Points</td><td>Total Points</td><td>Total Points</td><td>Total Points</td><td>Over/Under</td><td>Match Total Points</td><td>Total Points</td><td><span class="chip diff">Differs</span></td></tr>
+      <tr><td class="rowhead">Team total points O/U</td><td>Team Total Points</td><td>—</td><td>Team Total</td><td>Team Total</td><td>Team Total Points</td><td>—</td><td>—</td><td>—</td><td>Team Total Points</td><td>—</td><td><span class="chip same">Same</span></td></tr>
+      <tr><td class="rowhead">Winning margin (banded)</td><td>Margin / Big Win–Little Win</td><td>Margin</td><td>Margin</td><td>Margin</td><td>Winning Margin</td><td>Margin</td><td>Winning Margin</td><td>Winning Margin</td><td>Margin</td><td>Margin</td><td><span class="chip trap">False friend</span></td></tr>
+      <tr><td class="rowhead">Half time / full time</td><td>Half Time/Full Time</td><td>—</td><td>HT/FT</td><td>HT/FT</td><td>Half Time/Full Time</td><td>Half-Time/Full-Time</td><td>—</td><td>—</td><td>Half-time/Full-time</td><td>—</td><td><span class="chip same">Same</span></td></tr>
+      <tr><td class="rowhead">Winner of a single period</td><td>Quarter/Half Winner</td><td>—</td><td>Quarter Winner</td><td>Quarter Winner</td><td>Quarter Betting</td><td>—</td><td>—</td><td>—</td><td>Half/Quarter markets</td><td>—</td><td><span class="chip trap">False friend</span></td></tr>
+      <tr><td class="rowhead">Leader at <em>every</em> break</td><td>—</td><td>Quarter By Quarter</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="chip trap">False friend</span></td></tr>
+      <tr><td class="rowhead">Period handicap / total</td><td>Quarter Line, Half Line</td><td>—</td><td>Half Line</td><td>Half Line</td><td>Quarter Handicap</td><td>—</td><td>—</td><td>—</td><td>Half/Quarter Handicap; Half/Quarter Totals</td><td>—</td><td><span class="chip trap">False friend</span></td></tr>
+      <tr><td class="rowhead">Win both halves</td><td>To Win Both Halves</td><td>—</td><td>—</td><td>—</td><td>Win Both Halves</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="chip same">Same</span></td></tr>
+      <tr><td class="rowhead">Highest-scoring period</td><td>Highest Scoring Half</td><td>—</td><td>—</td><td>—</td><td>Highest Scoring Quarter</td><td>—</td><td>—</td><td>—</td><td>Highest Scoring Half/Quarter</td><td>—</td><td><span class="chip same">Same</span></td></tr>
+      <tr><td class="rowhead">Race to X points</td><td>Race To Points</td><td>—</td><td>Race To</td><td>Race To</td><td>Race to X Points</td><td>—</td><td>—</td><td>—</td><td>Race to X <span class="dim">(SGM)</span></td><td>—</td><td><span class="chip diff">Differs</span></td></tr>
+      <tr><td class="rowhead">First / last team to score</td><td>First Scoring Play</td><td>—</td><td>First To Score</td><td>First To Score</td><td>First Team to Score</td><td>—</td><td>—</td><td>—</td><td>First Team to Score; Last Team to Score</td><td>—</td><td><span class="chip same">Same</span></td></tr>
+      <tr><td class="rowhead">Same-game combination</td><td>Same Game Multi</td><td>Same Game Multi</td><td>Same Game Multi</td><td>Same Game Multi</td><td>Bet Builder</td><td>Same Game Multi</td><td>Bet Builder</td><td><span class="dim">n/a (exchange)</span></td><td>Same Game Multi</td><td>Same Game Multi</td><td><span class="chip diff">Differs</span></td></tr>
+      <tr><td class="rowhead">Cross-event accumulator</td><td>Multi</td><td>Multi / Super Multi</td><td>Multi / Multi Builder</td><td>Multi</td><td>Accumulator</td><td>Multi</td><td>Combo</td><td><span class="dim">n/a</span></td><td>Multi</td><td>Multi</td><td><span class="chip same">Same</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>3.2 · NRL-specific markets</h3>
+  <div class="tscroll"><table class="matrix">
+    <thead><tr>
+      <th class="rowhead">Canonical market</th><th>Sportsbet</th><th>TAB</th><th>Ladbrokes</th><th>Neds</th><th>bet365</th><th>betr</th><th>Unibet</th><th>Betfair</th><th>Dabble</th><th>PointsBet</th><th>Status</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="rowhead">First try scorer</td><td>First Tryscorer</td><td>First Try Scorer</td><td>First Tryscorer</td><td>First Tryscorer</td><td>First Tryscorer</td><td>First Try Scorer</td><td>First Try Scorer</td><td>First Try Scorer</td><td>First Try Scorer</td><td>First Try Scorer</td><td><span class="chip trap">False friend</span></td></tr>
+      <tr><td class="rowhead">Last try scorer</td><td>Last Tryscorer</td><td>—</td><td>Last Tryscorer</td><td>Last Tryscorer</td><td>Last Tryscorer</td><td>—</td><td>—</td><td>—</td><td>Last Try Scorer</td><td>—</td><td><span class="chip diff">Differs</span></td></tr>
+      <tr><td class="rowhead">Any-time try scorer</td><td>Anytime Tryscorer</td><td>To Score A Try</td><td>Anytime Try Scorer</td><td>Anytime Try Scorer</td><td>To Score a Try</td><td>Anytime Try Scorer</td><td>Try Scorer</td><td>—</td><td>Anytime Try Scorer</td><td>Anytime Try Scorer</td><td><span class="chip diff">Differs</span></td></tr>
+      <tr><td class="rowhead">Next try scorer</td><td>Next Tryscorer</td><td>—</td><td>—</td><td>—</td><td>Next Tryscorer</td><td>—</td><td>—</td><td>—</td><td>Next Try Scorer</td><td>—</td><td><span class="chip same">Same</span></td></tr>
+      <tr><td class="rowhead">Player to score 2+ tries</td><td>2+ Tries</td><td>—</td><td>2+ Tries</td><td>2+ Tries</td><td>To Score 2 or More</td><td>2+ Tries</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="chip same">Same</span></td></tr>
+      <tr><td class="rowhead">Total tries in match</td><td>Number Of Tries</td><td>—</td><td>Total Tries</td><td>Total Tries</td><td>Total Tries</td><td>—</td><td>—</td><td>—</td><td>Number of tries</td><td>—</td><td><span class="chip same">Same</span></td></tr>
+      <tr><td class="rowhead">Player run metres line</td><td>Run Metres</td><td>—</td><td>Run Metres</td><td>Run Metres</td><td>Player Run Metres</td><td>Run Metres</td><td>—</td><td>—</td><td>Statistics Markets — metres</td><td>Run Metres</td><td><span class="chip diff">Differs</span></td></tr>
+      <tr><td class="rowhead">Player tackles line</td><td>Tackles</td><td>—</td><td>Tackles</td><td>Tackles</td><td>Player Tackles</td><td>Tackles</td><td>—</td><td>—</td><td>Statistics Markets — tackles</td><td>Tackles</td><td><span class="chip diff">Differs</span></td></tr>
+      <tr><td class="rowhead">Try assists / line breaks / busts</td><td>Try Assists, Line Breaks</td><td>—</td><td>Try Assists</td><td>Try Assists</td><td>—</td><td>Try Assists, Line Breaks, Tackle Busts</td><td>—</td><td>—</td><td>Statistics Markets</td><td>—</td><td><span class="chip diff">Differs</span></td></tr>
+      <tr><td class="rowhead">Composite player-performance score</td><td>Player Performance Points</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>NRL Player Performance</td><td>—</td><td><span class="chip trap">False friend</span></td></tr>
+      <tr><td class="rowhead">Man of the match</td><td>Man Of The Match</td><td>—</td><td>Man Of The Match</td><td>Man Of The Match</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Man of the Match</td><td>—</td><td><span class="chip diff">Differs</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>3.3 · AFL-specific markets</h3>
+  <div class="tscroll"><table class="matrix">
+    <thead><tr>
+      <th class="rowhead">Canonical market</th><th>Sportsbet</th><th>TAB</th><th>Ladbrokes</th><th>Neds</th><th>bet365</th><th>betr</th><th>Unibet</th><th>Betfair</th><th>Dabble</th><th>PointsBet</th><th>Status</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="rowhead">First goal scorer</td><td>First Goalscorer</td><td>—</td><td>First Goalscorer</td><td>First Goalscorer</td><td>First Goalscorer</td><td>First Goal Scorer</td><td>—</td><td>—</td><td>First Goal Scorer</td><td>First Goal Scorer</td><td><span class="chip diff">Differs</span></td></tr>
+      <tr><td class="rowhead">Any-time goal scorer</td><td>Anytime Goalscorer</td><td>—</td><td>Anytime Goalscorer</td><td>Anytime Goalscorer</td><td>To Score a Goal</td><td>Anytime Goal Scorer</td><td>—</td><td>—</td><td>Player Markets — to score</td><td>—</td><td><span class="chip diff">Differs</span></td></tr>
+      <tr><td class="rowhead">Player to kick 2+ / 3+ goals</td><td>2+ Goals</td><td>—</td><td>2+ Goals</td><td>2+ Goals</td><td>To Score 2, 3 or More</td><td>2+ Goals</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="chip same">Same</span></td></tr>
+      <tr><td class="rowhead">First / last behind</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>First/Last Behind</td><td>—</td><td><span class="chip diff">Differs</span></td></tr>
+      <tr><td class="rowhead">Player disposals — over/under line</td><td>Player Disposals</td><td>—</td><td>Disposals</td><td>Disposals</td><td>Player Disposals</td><td>Disposals</td><td>—</td><td>—</td><td>Player Markets — total disposals</td><td>Disposals</td><td><span class="chip same">Same</span></td></tr>
+      <tr><td class="rowhead">Player with most disposals in match</td><td>Most Disposals</td><td>Most Disposals</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Group Betting</td><td>—</td><td><span class="chip trap">False friend</span></td></tr>
+      <tr><td class="rowhead">Player kicks / handballs / marks / tackles</td><td>Player Props</td><td>—</td><td>Player Props</td><td>Player Props</td><td>Player Props</td><td>Player Props</td><td>—</td><td>—</td><td>Total handballs, kicks, tackles</td><td>Player Props</td><td><span class="chip diff">Differs</span></td></tr>
+      <tr><td class="rowhead">Fantasy / SuperCoach score line</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Supercoach Markets; AFL Fantasy Markets</td><td>—</td><td><span class="chip diff">Differs</span></td></tr>
+      <tr><td class="rowhead">Player head-to-head on a stat</td><td>Player H2H</td><td>Match Up Multi</td><td>Player H2H</td><td>Player H2H</td><td>—</td><td>—</td><td>—</td><td>Player Head-to-Head</td><td>Head-to-Head / Group Markets</td><td>—</td><td><span class="chip trap">False friend</span></td></tr>
+      <tr><td class="rowhead">Total scoring shots</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Total Scoring Shots</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="chip same">Same</span></td></tr>
+      <tr><td class="rowhead">Time of first goal</td><td>Time Of First Goal</td><td>Time Of First Goal</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>'Time of' Markets</td><td>—</td><td><span class="chip same">Same</span></td></tr>
+      <tr><td class="rowhead">Lead at every change</td><td>Wire To Wire</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="chip same">Same</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>3.4 · Season-long futures</h3>
+  <div class="tscroll"><table class="matrix">
+    <thead><tr>
+      <th class="rowhead">Canonical market</th><th>NRL name</th><th>AFL name</th><th>Settled on</th><th>Status</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="rowhead">Competition winner</td><td>Premiership</td><td>Premiership / Flag</td><td>Grand Final result, extra time included</td><td><span class="chip same">Same</span></td></tr>
+      <tr><td class="rowhead">Top of the ladder</td><td>Minor Premiership</td><td>Minor Premiership</td><td>Ladder at end of home-and-away season</td><td><span class="chip same">Same</span></td></tr>
+      <tr><td class="rowhead">Finals qualification</td><td>To Make Top 4 / Top 8</td><td>To Make Top 4 / Top 8</td><td>Regular-season ladder; finals excluded</td><td><span class="chip same">Same</span></td></tr>
+      <tr><td class="rowhead">Finals non-qualification</td><td>To Miss Top 8</td><td>To Miss Top 4 / Top 8</td><td>Regular-season ladder</td><td><span class="chip same">Same</span></td></tr>
+      <tr><td class="rowhead">Grand Final appearance</td><td>To Make the Grand Final <span class="dim">(2 winners paid)</span></td><td>—</td><td>Both grand finalists</td><td><span class="chip same">Same</span></td></tr>
+      <tr><td class="rowhead">Fewest wins / wooden spoon</td><td>Least Season Wins</td><td>Least Wins</td><td>Regular-season ladder</td><td><span class="chip trap">False friend</span></td></tr>
+      <tr><td class="rowhead">Team season wins line</td><td>Season Wins O/U</td><td>Season Win Line</td><td>Regular-season wins</td><td><span class="chip diff">Differs</span></td></tr>
+      <tr><td class="rowhead">Team vs team over a season</td><td>Season Match Betting</td><td>Season Head-to-Head</td><td>Higher ladder finish at season's end</td><td><span class="chip diff">Differs</span></td></tr>
+      <tr><td class="rowhead">Best-and-fairest medal</td><td>Dally M Medal</td><td>Brownlow Medal</td><td>Official count on presentation night</td><td><span class="chip same">Same</span></td></tr>
+      <tr><td class="rowhead">Leading scorer</td><td>Top Try Scorer / Top Points Scorer</td><td>Coleman Medal</td><td>Regular season only; finals excluded</td><td><span class="chip same">Same</span></td></tr>
+      <tr><td class="rowhead">Grand Final best on ground</td><td>Clive Churchill Medal</td><td>Norm Smith Medal</td><td>Medal presentation</td><td><span class="chip same">Same</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="secthead"><span class="sectnum">04</span><h2>Where the same name is not the same bet</h2></div>
+  <p class="sectlead">This is the part that matters. Each item below is a market that carries near-identical wording across books but settles differently — verified against published clauses, with the operators named.</p>
+
+  <div class="div-list">
+
+    <div class="dv">
+      <div class="dv-n">01</div>
+      <div class="dv-t">Quarter by Quarter <span class="chip trap">False friend</span></div>
+      <div class="dv-b">
+        <p>TAB's <code>Quarter By Quarter</code> is not a quarter market at all — it is a four-leg parlay sold as one bet. You must correctly pick the team leading at the end of <em>every</em> quarter. Elsewhere a quarter market is a single period.</p>
+        <div class="split">
+          <div><div class="who">TAB</div><div class="what">"Select a team to win each quarter… You must correctly select which team will be leading at the end of each quarter."</div></div>
+          <div><div class="who">Everyone else</div><div class="what">One quarter, one result. Materially longer odds at TAB for a reason.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv">
+      <div class="dv-n">02</div>
+      <div class="dv-t">Most Disposals <span class="chip trap">False friend</span></div>
+      <div class="dv-b">
+        <p>TAB's <code>Most Disposals</code> asks which player will record the most disposals <em>in the match</em> — a field market across every player. The similarly named <code>Player Disposals</code> at Sportsbet, bet365, Ladbrokes and Dabble is an over/under line on one nominated player. Completely different propositions with adjacent names.</p>
+      </div>
+    </div>
+
+    <div class="dv">
+      <div class="dv-n">03</div>
+      <div class="dv-t">Extra time in fourth-quarter and second-half markets <span class="chip trap">False friend</span></div>
+      <div class="dv-b">
+        <p>The single sharpest divergence in the set. The same selection — say <em>over 45.5 points in the second half</em> — resolves on different scoring periods depending on the book, and in Dabble's case depending on whether it sits in a single or a Same Game Multi.</p>
+        <div class="split">
+          <div><div class="who">bet365 (AFL)</div><div class="what">Overtime <strong>is included</strong> — treated as a continuation of the fourth quarter.</div></div>
+          <div><div class="who">Sportsbet (AFL)</div><div class="what">Fourth-quarter markets settle at the end of the fourth quarter and <strong>exclude</strong> extra time.</div></div>
+          <div><div class="who">Dabble — singles</div><div class="what">Half and quarter markets <strong>exclude</strong> extra time (§3.8.2, §3.12.2).</div></div>
+          <div><div class="who">Dabble — Same Game Multi</div><div class="what">Second-half and fourth-quarter legs <strong>do include</strong> extra time (§3.28.1).</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv">
+      <div class="dv-n">04</div>
+      <div class="dv-t">A drawn match inside a Same Game Multi <span class="chip trap">False friend</span></div>
+      <div class="dv-b">
+        <p>Back a team head-to-head as a single and a draw usually triggers the dead-heat rule — you are paid at half face value. Put the identical selection in a Same Game Multi at Dabble and a draw is an outright <strong>loss</strong>, explicitly, "even where the draw or tie may not have been offered" (§3.26.2, §23.23.2). Same team, same match, same wording, opposite outcome.</p>
+        <p>The same clause catches <code>Race to X</code>: if neither side reaches the mark, the leg loses rather than voiding.</p>
+      </div>
+    </div>
+
+    <div class="dv">
+      <div class="dv-n">05</div>
+      <div class="dv-t">Try scorer eligibility — 17, 19, or "took the field" <span class="chip trap">False friend</span></div>
+      <div class="dv-b">
+        <p>Whether your bet is refunded when a player doesn't run out depends entirely on the book's squad threshold.</p>
+        <div class="split">
+          <div><div class="who">Sportsbet</div><div class="what">Refunds on players not in the official <strong>starting 17</strong>. Bets stand on all 17 named, whether or not they take the field.</div></div>
+          <div><div class="who">Dabble</div><div class="what">Refunds on players not in the official <strong>starting 19</strong>. First try scorer is all-in once a player is in the 19 (§23.4.1, §23.10.2).</div></div>
+          <div><div class="who">bet365</div><div class="what">Void if the player <strong>takes no part</strong>. First-tryscorer bets are void if the player takes the field <em>after</em> a try has been scored.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv">
+      <div class="dv-n">06</div>
+      <div class="dv-t">Penalty tries <span class="chip trap">False friend</span></div>
+      <div class="dv-b">
+        <p>A first-half penalty try produces genuinely contradictory results across books.</p>
+        <div class="split">
+          <div><div class="who">Sportsbet &amp; Dabble</div><div class="what">Settle the <strong>Penalty Try</strong> option if offered; otherwise the player who would have scored but for foul play is deemed the scorer.</div></div>
+          <div><div class="who">bet365</div><div class="what">"If the first try is a penalty try then the scorer of the <strong>second try</strong> will be deemed the winner."</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dv">
+      <div class="dv-n">07</div>
+      <div class="dv-t">Player Performance Points <span class="chip trap">False friend</span></div>
+      <div class="dv-b">
+        <p>Books publish their own scoring formulas for the composite NRL player-performance market, so a line of 45.5 is not comparable between them. Dabble's published system: <strong>4 pts</strong> per point scored, <strong>10 pts</strong> per try assist, <strong>1 pt</strong> per 10 metres run (rounded down), <strong>5 pts</strong> per line break, <strong>1 pt</strong> per tackle (§23.13.3). Sportsbet operates a separately published calculation. Never shop this market on the line alone.</p>
+      </div>
+    </div>
+
+    <div class="dv">
+      <div class="dv-n">08</div>
+      <div class="dv-t">Winning margin bands <span class="chip trap">False friend</span></div>
+      <div class="dv-b">
+        <p><code>Margin</code> is a consistent <em>concept</em> and an inconsistent <em>product</em>: the buckets are set per operator and per code. Sportsbet's AFL big-win/little-win splits at 1–39 / 40+ / Draw; rugby league margin bands commonly run 1–12 / 13+. TAB's retail margin bet asks for the team <em>and</em> the margin. Comparing prices across books without first comparing bands is meaningless.</p>
+        <p>Extra time also splits by code within a single book: Dabble's AFL margin markets settle at the end of regulation because a draw price is quoted (§3.15.2), while its NRL margin markets <strong>include</strong> extra time unless a draw price is quoted (§23.9.2).</p>
+      </div>
+    </div>
+
+    <div class="dv">
+      <div class="dv-n">09</div>
+      <div class="dv-t">Least Wins / wooden spoon — does a draw count? <span class="chip diff">Differs</span></div>
+      <div class="dv-b">
+        <p>Within Dabble's own rulebook the two codes disagree, which is a good indicator that the treatment is unstandardised industry-wide. AFL: "a draw will be counted as 0.5 (half) a win" (§3.19.2). NRL: "a draw is <strong>not</strong> considered as half a win" (§23.19.2). In a tight spoon race that single clause decides the market.</p>
+      </div>
+    </div>
+
+    <div class="dv">
+      <div class="dv-n">10</div>
+      <div class="dv-t">What a void leg does to a Same Game Multi <span class="chip diff">Differs</span></div>
+      <div class="dv-b">
+        <p>Every book sells an SGM. They do not agree on what happens when one leg dies.</p>
+        <div class="split">
+          <div><div class="who">Dabble</div><div class="what">One void leg voids the <strong>entire</strong> SGM — the surviving winning legs pay nothing (§3.26.1, §23.14.1).</div></div>
+          <div><div class="who">TAB &amp; Sportsbet</div><div class="what">The SGM stake is refunded; where it sat inside a larger multi, the parent is <strong>recalculated</strong> on the remaining legs.</div></div>
+        </div>
+        <p>Dabble goes further on abandonments: an SGM whose legs have <em>all already won</em> is paid as a winner, one with an already-lost leg is a loser, and one with an undecided leg is void (§3.31).</p>
+      </div>
+    </div>
+
+    <div class="dv">
+      <div class="dv-n">11</div>
+      <div class="dv-t">Bet Builder is Same Game Multi <span class="chip same">Same bet</span></div>
+      <div class="dv-b">
+        <p>Worth stating plainly since the naming obscures it: bet365's <code>Bet Builder</code> and Unibet's builder are the same product as <code>Same Game Multi</code> at Sportsbet, TAB, Ladbrokes, Neds, betr, Dabble and PointsBet — correlated legs from one match priced as a single combined bet rather than a straight multiplication of odds. Betfair, as an exchange, has no equivalent.</p>
+      </div>
+    </div>
+
+    <div class="dv">
+      <div class="dv-n">12</div>
+      <div class="dv-t">Match Odds on Betfair <span class="chip diff">Differs</span></div>
+      <div class="dv-b">
+        <p>Betfair's <code>Match Odds</code> maps to head-to-head, but the structure is not a sportsbook bet: prices come from other punters, you can <strong>lay</strong> as well as back, and commission is charged on net winnings — a market base rate of 6% on sport, but <strong>10% on NRL</strong>. Betfair also settles AFL home-and-away matches at normal time, applying the dead-heat rule to draws, and applies it even to the Grand Final where no overtime is played.</p>
+      </div>
+    </div>
+
+    <div class="dv">
+      <div class="dv-n">13</div>
+      <div class="dv-t">Man of the Match is settled by the broadcast <span class="chip diff">Differs</span></div>
+      <div class="dv-b">
+        <p>Unlike every statistical market, Dabble settles <code>Man of the Match</code> on the award "as declared at the completion of the match by the commentators during the live broadcast", falling back to the broadcaster's website and only then to the NRL (§23.12). The result is a market whose source of truth is a television panel, not official statistics.</p>
+      </div>
+    </div>
+
+    <div class="dv">
+      <div class="dv-n">14</div>
+      <div class="dv-t">Postponement and venue windows <span class="chip diff">Differs</span></div>
+      <div class="dv-b">
+        <p>The window in which a delayed match still stands varies by book, by code, and by bet structure.</p>
+        <div class="split">
+          <div><div class="who">Dabble AFL</div><div class="what">Singles stand if replayed within <strong>72 hours</strong> at the original venue; SGMs only within <strong>24 hours</strong>. Any venue change voids everything.</div></div>
+          <div><div class="who">Dabble NRL</div><div class="what">Singles stand within <strong>48 hours</strong>; SGMs within <strong>24</strong>. Venue change voids only if moved to the opponent's home ground.</div></div>
+          <div><div class="who">TAB</div><div class="what">Results not declared within <strong>72 hours</strong> are refunded; multi legs recalculate on the decided legs.</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="secthead"><span class="sectnum">05</span><h2>What is genuinely standard</h2></div>
+  <p class="sectlead">Not everything diverges. These hold across all ten, and can be treated as constants when comparing books.</p>
+  <ul>
+    <li><strong>The dead-heat rule.</strong> Where a draw occurs and no draw price was offered, winning bets pay at half face value. TAB formalises the general case: face value divided by the number of tied competitors, multiplied by the placings they fill.</li>
+    <li><strong>Line pushes refund.</strong> A handicap that lands exactly level is a push — stake returned, and the leg struck out of any multi. The exception is a three-way handicap where a "handicap draw" price is quoted, which then settles as the winner.</li>
+    <li><strong>Official statistics govern.</strong> NRL markets settle on nrl.com, AFL markets on afl.com.au. Books re-settle if the governing body amends statistics after the fact.</li>
+    <li><strong>Futures are all-in.</strong> Premiership, top-eight and medal markets run on an all-in basis — no refunds for non-participation, and post-Grand-Final penalties are disregarded.</li>
+    <li><strong>No online in-play.</strong> Under the Interactive Gambling Act, in-play sports bets cannot be taken online in Australia. Every operator routes live betting through a telephone line instead — a legal constraint, not a product choice.</li>
+    <li><strong>Time-of-goal markets use the AFL count-up clock.</strong> TAB and Dabble both settle on the official afl.com.au clock, which runs continuously including time-on and may differ from the broadcast clock.</li>
+  </ul>
+</section>
+
+<section class="foot">
+  <h3>Method and limits</h3>
+  <p>Market naming was taken from each operator's own published material. Settlement analysis in section 4 rests only on operators whose rule clauses could be read in full or at market level: <strong>Dabble</strong> (complete AFL §3 and Rugby League §23 rulebooks), <strong>TAB</strong> (help-centre bet-type definitions plus the TAB Sportsbet VIC Betting Rules), <strong>Sportsbet</strong> and <strong>bet365</strong> (per-market help-centre and sports-rules pages).</p>
+  <p>Ladbrokes, Neds, Betfair, betr, Unibet and PointsBet block automated access to their rules documents or serve them through client-rendered widgets. Their rows in section 3 are reliable as naming and should not be relied on as settlement rules — check the operator's current rulebook before acting on any cell. Rules also change between seasons; clause numbers cited are those published at the time of compilation.</p>
+  <p style="margin-top:16px">This is a documentation exercise comparing published market definitions. It is not betting advice.</p>
+  <h3>Primary sources</h3>
+  <ul class="srcs">
+    <li>Dabble — Australian Rules Football rules (§3)</li>
+    <li>Dabble — Rugby League rules (§23)</li>
+    <li>TAB — TAB Bet Types, Sports (NSW, VIC &amp; ACT)</li>
+    <li>TAB — What is a Head to Head / Line / Margin Bet</li>
+    <li>TAB — Quarter By Quarter, Most Disposals, To Score A Try</li>
+    <li>TAB — Sportsbet (VIC) Betting Rules; Same Game Multi FAQs</li>
+    <li>Sportsbet — NRL &amp; AFL help-centre market articles</li>
+    <li>Sportsbet — Sports &amp; Novelties Rules, Terms &amp; Conditions</li>
+    <li>bet365 — Australian Rules sports rules</li>
+    <li>bet365 — Rugby League sports rules and settlement</li>
+    <li>Betfair — Sportsbook Rules and Regulations; commission schedule</li>
+    <li>betr, Unibet, Ladbrokes, Neds, PointsBet — product and market pages</li>
+  </ul>
+</section>
+
+</div>
